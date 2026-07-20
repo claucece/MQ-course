@@ -1,6 +1,13 @@
 \begin{center}
-    {\large\textbf{Exercise 1}}\\[2pt]
+    {\large\textbf{Exercises Lecture 1}}\\[2pt]
 \end{center}
+
+\medskip
+\noindent
+Throughout, work over $\FF = \GF(7)$ unless stated otherwise. Recall that
+``halving'' a coefficient means multiplying by $2^{-1}$; over $\GF(7)$ we have
+$2^{-1} = 4$.
+
 
 \section{UOV}
 
@@ -44,4 +51,89 @@ f^{(3)} ={}& 6x_1^2 + 6x_1x_3 + 4x_1x_5 + 2x_1x_6 \\
     \item Compute a signature $s \in \mathbb{F}^6$ for the message/target $t = (3, 6, 4)$
           (use $(v_1, v_2, v_3) = (1, 0, 6)$ for the values of the Vinegar variables).
     \item Is $s = (6, 5, 2, 1, 1, 1)$ a valid signature for the message/target $t = (3, 2, 5)$?
+\end{enumerate}
+
+\section{Polar form and matrix mechanics}
+
+\begin{enumerate}[label=\textbf{1.\arabic*}]
+    \item \textbf{From polynomial to matrix.}
+    Take the central polynomial $f^{(1)}$ from the previous sheet. Write down its
+    symmetric matrix $M_1$ over $\GF(7)$, so that $f^{(1)}(x) = x^{\mathsf{T}} M_1\, x$
+    (recall each cross-term coefficient is split between the two mirror entries,
+    i.e.\ multiply by $2^{-1} = 4$). Verify that expanding $x^{\mathsf{T}} M_1\, x$
+    reproduces $f^{(1)}$.
+
+    \item \textbf{Polar form.}
+    For the same polynomial, compute the polar form
+    \[
+        f'_1(x, y) = f^{(1)}(x + y) - f^{(1)}(x) - f^{(1)}(y),
+    \]
+    and confirm that $f'_1(x, y) = x^{\mathsf{T}}(M_1 + M_1^{\mathsf{T}})\, y$.
+
+    \item \textbf{Bilinearity check.}
+    Pick three vectors $x, y, z \in \FF^6$ of your choice and verify numerically that
+    \[
+        f'_1(x + z,\, y) = f'_1(x, y) + f'_1(z, y),
+        \qquad
+        f'_1(x, y) = f'_1(y, x).
+    \]
+
+    \item \textbf{Characteristic two (conceptual).}
+    Repeat the ``take $A$ symmetric'' construction over $\GF(2)$ instead of $\GF(7)$.
+    What goes wrong? Explain why this forces UOV/MAYO over binary fields to use an
+    upper-triangular (rather than symmetric) matrix convention.
+\end{enumerate}
+
+\section{The vanishing subspace}
+
+\begin{enumerate}[label=\textbf{2.\arabic*}]
+    \item \textbf{Vanishing in the central coordinates.}
+    Write down the oil subspace $O_0 \subset \FF^6$ in the coordinates of the central
+    map (the span of the last three standard basis vectors). Pick two nonzero
+    $o \in O_0$ and verify by direct substitution that $f^{(k)}(o) = 0$ for
+    $k = 1, 2, 3$.
+
+    \item \textbf{Vanishing survives the transformation.}
+    Compute $O = T^{-1}(O_0)$. For a couple of vectors $o \in O$, verify using the
+    \emph{public} key $P$ that $P(o) = 0$. (This is the vanishing subspace of the
+    public map, hidden by $T$.)
+
+    \item \textbf{Polar-form version.}
+    Verify that the public polar form vanishes on $O \times O$: that is,
+    $P'(o, o') = 0$ for $o, o' \in O$.
+\end{enumerate}
+
+\section{Forgery and security}
+
+\begin{enumerate}[label=\textbf{4.\arabic*}]
+    \item \textbf{Forge without the trapdoor.}
+    You are given \emph{only} the public key $P$ and a fresh message $\msg'$. Try to
+    produce a valid signature. What are you actually being asked to solve, and why is
+    it hard even over $\GF(7)$? Contrast the effort with the signing procedure of the
+    previous exercise, where the trapdoor $O$ was known.
+
+    \item \textbf{Collisions and message binding.}
+    Suppose the hash satisfies $H(\msg) = H(\msg')$ for two distinct messages $\msg \neq \msg'$.
+    Show that any valid signature for $\msg$ also verifies for $\msg'$. Conclude why $H$
+    must be collision-resistant for the scheme to be secure.
+
+    \item \textbf{Why unbalanced? (stretch / take-home.)}
+    In the balanced case $o = v$, the oil space can be recovered from the public key
+    alone. Sketch, at toy scale, the idea behind the Kipnis--Shamir attack: how the
+    structure of $P'$ lets one search for the oil space. Explain why moving to the
+    \emph{unbalanced} regime $v > o$ defends against this, and how this motivates
+    schemes such as MAYO.
+\end{enumerate}
+
+\section{To think about...}
+
+\begin{enumerate}[label=\textbf{5.\arabic*}]
+    \item In one paragraph, explain why fixing the vinegar variables makes the system
+    linear in the oil variables, referring explicitly to the $o \times o$ zero block.
+
+    \item Why does composing the central map with $T$ hide the oil--vinegar structure,
+    and why can the legitimate signer still invert the public map?
+
+    \item For each of UOV and MQDSS, state where the message enters the scheme --- as a
+    target $t = H(m)$, or through the Fiat--Shamir challenge ---.
 \end{enumerate}

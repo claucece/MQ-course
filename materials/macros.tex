@@ -143,3 +143,31 @@
 \newcommand{\poprivtwo}{\ensuremath{\text{POPRIV}{2}}\xspace}
 
 \newcommand{\hashfunc}[1]{\ensuremath{\mathsf{H}_{#1}}\xspace}
+
+% ---- Fields and maps ----
+\newcommand{\GF}{\mathrm{GF}}             % GF(...)
+\newcommand{\Fmap}{\mathcal{F}}          % the central map F : F^n -> F^o
+\newcommand{\Fq}{\FF_q}                    % generic finite field F_q
+\newcommand{\Fqn}{\FF_q^{\,n}}            % F_q^n
+\newcommand{\Fqm}{\FF_q^{\,m}}           % F_q^m
+
+% ---- Central-map components and public key ----
+%\newcommand{\fk}[1][k]{f^{(#1)}}         % f^{(k)}, or \fk[1] for f^{(1)}
+\newcommand{\Pk}[1][k]{P^{(#1)}}         % P^{(k)} block matrices
+\newcommand{\pubkey}{P}                    % public key
+\newcommand{\seckey}{\mathrm{sk}}        % secret key label
+
+% ---- Polar form / differential ----
+% \polar{f}{x}{y}  ->  f'(x,y) written out as the polar-form difference
+\newcommand{\polar}[3]{#1'(#2, #3) = #1(#2 + #3) - #1(#2) - #1(#3)}
+% \diff{x}  ->  the differential map symbol at x
+\newcommand{\diff}[1]{\Delta_{#1}}
+
+% ---- Oil space and inverses ----
+\newcommand{\Ospace}{O}                    % oil subspace O
+\newcommand{\Ozero}{O_0}                   % oil space in central coordinates
+
+% ---- Vectors / small conveniences ----
+\newcommand{\vinegar}{v}                    % vinegar vector
+\newcommand{\oil}{o}                        % oil vector
+\newcommand{\msg}{\mathsf{msg}}                        % message
