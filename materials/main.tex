@@ -27,12 +27,12 @@
 \usepackage{hyperref}
 \usepackage[capitalise, nameinlink]{cleveref}
 
-%% TODO NOTES
-
 \usepackage{xcolor}
 \definecolor{oxygenorange}{HTML}{FFDD00}
 \usepackage[color=oxygenorange]{todonotes}
 \newcommand{\alex}[2][inline]{\todo[#1]{\textbf{sofia:} #2}\xspace}
+
+\usepackage[backend=biber,style=alphabetic,defernumbers=true]{biblatex}
 
 \def\isanonymous{0}
 \usepackage{ifthen}
@@ -51,6 +51,7 @@
 }
 
 \input{macros}
+\addbibresource{cite.bib}
 
 \begin{document}
 
@@ -62,7 +63,16 @@
 %\input{intro}
 \input{ex1}
 
-\bibliographystyle{alpha}
-\bibliography{cite,cryptobib/abbrev3,cryptobib/crypto}
+\newpage
+
+\section*{References for each Lecture}
+
+\nocite{*}
+
+\printbibliography[keyword=lec1,title={Lecture 1: Part I: let’s build a signature}]
+\printbibliography[keyword=lec2,title={Lecture 2: One-way functions}]
+\printbibliography[keyword=lec3,title={Lecture 3: PRGs}]
+\printbibliography[notkeyword=lec1,notkeyword=lec2,notkeyword=lec3,
+                   title={Uncategorised}]
 
 \end{document}
