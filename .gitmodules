@@ -1,0 +1,3 @@
+[submodule "materials/cryptobib"]
+	path = materials/cryptobib
+	url = https://github.com/cryptobib/export
