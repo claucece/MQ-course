@@ -32,8 +32,8 @@
 \usepackage[color=oxygenorange]{todonotes}
 \newcommand{\alex}[2][inline]{\todo[#1]{\textbf{sofia:} #2}\xspace}
 
-\usepackage[backend=biber,style=alphabetic,defernumbers=true]{biblatex}
-
+\usepackage[backend=biber,style=alphabetic,defernumbers=true,
+            maxbibnames=99,minbibnames=99]{biblatex}
 \def\isanonymous{0}
 \usepackage{ifthen}
 \newcommand{\anonymous}[2]{%
@@ -70,7 +70,7 @@
 \nocite{*}
 
 \printbibliography[keyword=lec1,title={Lecture 1: Part I: let’s build a signature}]
-\printbibliography[keyword=lec2,title={Lecture 2: One-way functions}]
+\printbibliography[keyword=lec2,title={Lecture 2: Part II: let’s make signatures practical}]
 \printbibliography[keyword=lec3,title={Lecture 3: PRGs}]
 \printbibliography[notkeyword=lec1,notkeyword=lec2,notkeyword=lec3,
                    title={Uncategorised}]
