@@ -149,25 +149,6 @@ the message $w$.
     upper-triangular (rather than symmetric) matrix convention.
 \end{enumerate}
 
-\section{The vanishing subspace}
-
-\begin{enumerate}[label=\textbf{2.\arabic*}]
-    \item \textbf{Vanishing in the central coordinates.}
-    Write down the oil subspace $O_0 \subset \FF^6$ in the coordinates of the central
-    map (the span of the last three standard basis vectors). Pick two nonzero
-    $o \in O_0$ and verify by direct substitution that $f^{(k)}(o) = 0$ for
-    $k = 1, 2, 3$.
-
-    \item \textbf{Vanishing survives the transformation.}
-    Compute $O = T^{-1}(O_0)$. For a couple of vectors $o \in O$, verify using the
-    \emph{public} key $P$ that $P(o) = 0$. (This is the vanishing subspace of the
-    public map, hidden by $T$.)
-
-    \item \textbf{Polar-form version.}
-    Verify that the public polar form vanishes on $O \times O$: that is,
-    $P'(o, o') = 0$ for $o, o' \in O$.
-\end{enumerate}
-
 \section{Forgery and security}
 
 \begin{enumerate}[label=\textbf{4.\arabic*}]
@@ -201,4 +182,63 @@ the message $w$.
 
     \item For each of UOV and MQDSS, state where the message enters the scheme --- as a
     target $t = H(m)$, or through the Fiat--Shamir challenge ---.
+\end{enumerate}
+
+\newpage
+\section{Lecture 2}
+
+\subsection{The vanishing subspace}
+
+\begin{enumerate}[label=\textbf{2.\arabic*}]
+    \item \textbf{Vanishing in the central coordinates.}
+    Write down the oil subspace $O_0 \subset \FF^6$ in the coordinates of the central
+    map (the span of the last three standard basis vectors). Pick two nonzero
+    $o \in O_0$ and verify by direct substitution that $f^{(k)}(o) = 0$ for
+    $k = 1, 2, 3$.
+
+    \item \textbf{Vanishing survives the transformation.}
+    Compute $O = T^{-1}(O_0)$. For a couple of vectors $o \in O$, verify using the
+    \emph{public} key $P$ that $P(o) = 0$. (This is the vanishing subspace of the
+    public map, hidden by $T$.)
+
+    \item \textbf{Polar-form version.}
+    Verify that the public polar form vanishes on $O \times O$: that is,
+    $P'(o, o') = 0$ for $o, o' \in O$.
+\end{enumerate}
+
+
+\subsection{Encoding the oil space}
+
+\begin{enumerate}[label=\textbf{3.\arabic*}]
+    \item \textbf{A basis matrix.}
+    From Exercise 2.2 you have $O = T^{-1}(O_0) \subset \FF^6$. Explain why a basis
+    of $O$ is given by columns $4,5,6$ of $T^{-1}$, and write down the resulting
+    $6 \times 3$ basis matrix $B$. How many vectors does $O$ contain, and how many
+    field elements does $B$ store instead?
+
+    \item \textbf{Non-uniqueness.}
+    Let $C \in \GL_3(\FF)$ be invertible. Show that $B$ and $BC$ have the same column
+    span. Pick a $C$ of your choice, compute $BC$, and verify that a randomly chosen
+    column of $BC$ lies in $O$. How many distinct basis matrices describe the
+    \emph{same} subspace $O$?
+
+    \item \textbf{Advanced/Optional: Echelon form.}
+    Write $B = \binom{B_{\mathrm{top}}}{B_{\mathrm{bot}}}$ with blocks of size
+    $3 \times 3$. Check that $B_{\mathrm{bot}}$ is invertible, compute
+    $C = B_{\mathrm{bot}}^{-1}$, and verify that
+    \[
+        B\,C = \begin{pmatrix} \mathbf{O} \\ I_3 \end{pmatrix}
+    \]
+    for some $\mathbf{O} \in \FF^{3\times 3}$. Confirm that $\mathbf{O}$ is uniquely
+    determined by $O$ (i.e.\ it does not depend on the basis you started from).
+
+    \item \textbf{Verify the trapdoor.}
+    Verify directly that $\P\bigl(B C x\bigr) = 0$ for two choices of
+    $x \in \FF^3$, using the public key from Exercise 1.
+
+    \item \textbf{Counting (conceptual).}
+    Not every $3$-dimensional subspace of $\FF^6$ admits this form --- some have
+    $B_{\mathrm{bot}}$ singular. What fraction of subspaces is excluded, and why is it
+    acceptable for key generation to sample $\mathbf{O}$ uniformly at random instead of
+    sampling subspaces uniformly?
 \end{enumerate}
